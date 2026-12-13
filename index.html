@@ -225,6 +225,21 @@ pre.eg{background:var(--brown);color:var(--cream);border-radius:12px;padding:12p
 .screen .q.xlong{font-size:clamp(19px,2.4vw,26px);max-width:48ch;line-height:1.3}
 .screen .code{font-family:Fraunces,serif;font-weight:900;font-variation-settings:"SOFT" 100;font-size:clamp(54px,10vw,112px);letter-spacing:.12em;color:var(--mustard);text-shadow:4px 4px 0 var(--red);margin:0}
 .screen ol.board{width:min(600px,100%);font-size:19px}
+/* End-of-quiz graphs: one small chart per player, same scale for everyone */
+.graphs{width:100%;margin:22px 0 0;text-align:left;color:var(--brown)}
+.graphs h3{font-size:24px;color:inherit;margin:0 0 6px;text-align:center}
+.stage .graphs h3,.sp .graphs h3{color:var(--cream)}
+.gkey{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:14px;font-weight:800;margin:0 0 4px}
+.stage .gkey,.sp .gkey,.stage .grounds,.sp .grounds{color:var(--cream)}
+.gkey svg{width:30px;height:10px;vertical-align:middle;margin-right:6px}
+.grounds{font-size:12.5px;text-align:center;margin:0 0 12px;opacity:.85}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.gcard{background:#fff7e6;border:2px solid #e2c99a;border-radius:18px;padding:10px 10px 4px}
+.gcard .gn{display:flex;align-items:center;gap:6px;font-weight:900;font-size:15px;margin:0 2px 2px}
+.gcard .gn .gt{margin-left:auto;font-family:Fraunces,serif;font-size:20px}
+.gcard svg{display:block;width:100%;height:auto;overflow:visible}
+.gcard text{font-family:Nunito,sans-serif;font-size:12px;fill:#87613f;font-weight:700}
+.gcard circle{cursor:default}
 .danger{background:transparent;color:var(--red);box-shadow:inset 0 0 0 3px var(--red)}
 </style>
 <section id="hv" hidden>
@@ -335,6 +350,31 @@ function parse(txt){
   return out;
 }
 const FROG='<svg class="wfrog" viewBox="0 0 124 92" role="img" aria-label="Wipeout!"><g class="wsign"><rect x="64" y="30" width="5" height="40" rx="2" fill="#6a3412"/><rect x="34" y="2" width="88" height="32" rx="5" fill="#fff7e6" stroke="#c8331f" stroke-width="3"/><text x="78" y="25" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="17" textLength="78" lengthAdjust="spacingAndGlyphs" fill="#c8331f">WIPEOUT!!!</text></g><g class="wbody"><ellipse cx="16" cy="86" rx="11" ry="5" fill="#4b8a2a"/><ellipse cx="54" cy="86" rx="11" ry="5" fill="#4b8a2a"/><ellipse cx="35" cy="70" rx="25" ry="17" fill="#5fa83a" stroke="#2f5e1a" stroke-width="2"/><ellipse cx="35" cy="74" rx="14" ry="10" fill="#cfe8a0"/><path d="M54 64L66 48" stroke="#5fa83a" stroke-width="7" stroke-linecap="round"/><circle cx="66" cy="47" r="5" fill="#5fa83a" stroke="#2f5e1a" stroke-width="1.5"/><ellipse cx="35" cy="50" rx="21" ry="13" fill="#5fa83a" stroke="#2f5e1a" stroke-width="2"/><circle cx="23" cy="38" r="8" fill="#fff" stroke="#2f5e1a" stroke-width="2"/><circle cx="47" cy="38" r="8" fill="#fff" stroke="#2f5e1a" stroke-width="2"/><circle cx="25" cy="39" r="3.5" fill="#1e0d04"/><circle cx="45" cy="39" r="3.5" fill="#1e0d04"/><path d="M23 54Q35 62 47 54" stroke="#1e0d04" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></svg>';
+// Line graph per player: score each round (dashed blue) and running total (solid orange).
+function graphsHTML(g){
+  if(!g||!g.p||!g.p.length||!g.r||!g.r.length)return '';
+  const nR=g.r.length,W=300,Ht=150,L=28,Rt=290,T=10,B=118;
+  const tot=g.p.map(p=>{let c=0;return p.s.map(v=>c+=v)});
+  const top=Math.max(1,...tot.flat(),...g.p.flatMap(p=>p.s));
+  const step=[1,2,5,10,20,50].find(st=>Math.ceil(top/st)<=4)||100,max=Math.ceil(top/step)*step;
+  const X=i=>nR===1?(L+Rt)/2:L+i*(Rt-L)/(nR-1),Y=v=>B-v*(B-T)/max;
+  const f=n=>String(Math.round(n*2)/2);
+  const ticks=[];for(let v=0;v<=max;v+=step)ticks.push(v);
+  const axis=ticks.map(v=>`<line x1="${L}" x2="${Rt}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'#eedcb8':'#d9bf8c'}" stroke-width="1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')
+    +g.r.map((_,i)=>`<text x="${X(i)}" y="${B+18}" text-anchor="middle">R${i+1}</text>`).join('');
+  const line=(vals,col,dash,w)=>`<polyline points="${vals.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${dash?' stroke-dasharray="5 4"':''}/>`;
+  const dots=(vals,col,r,lab)=>vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${r}" fill="${col}" stroke="#fff7e6" stroke-width="2"><title>${esc(g.r[i])}: ${lab(i)}</title></circle>`).join('');
+  const cards=g.p.map((p,k)=>{
+    const c=tot[k],last=c[nR-1];
+    const lab=i=>`${f(p.s[i])} that round, ${f(c[i])} total`;
+    return `<div class="gcard"><div class="gn">${avImg(p.a)} ${esc(p.n)}<span class="gt">${f(last)}</span></div>
+      <svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(p.n)}: ${p.s.map((v,i)=>'round '+(i+1)+' '+f(v)).join(', ')}; total ${f(last)}">${axis}
+      ${line(p.s,'#1d6fb8',1,2)}${line(c,'#d4561a',0,3)}${dots(p.s,'#1d6fb8',3.5,lab)}${dots(c,'#d4561a',4.5,lab)}</svg></div>`;
+  }).join('');
+  return `<div class="graphs"><h3>How everyone got there</h3>
+    <div class="gkey"><span><svg viewBox="0 0 30 10"><line x1="1" x2="29" y1="5" y2="5" stroke="#d4561a" stroke-width="3" stroke-linecap="round"/></svg>Running total</span><span><svg viewBox="0 0 30 10"><line x1="1" x2="29" y1="5" y2="5" stroke="#1d6fb8" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/></svg>Score that round</span></div>
+    <p class="grounds">${g.r.map((t,i)=>'R'+(i+1)+' '+esc(t)).join(' · ')}</p><div class="ggrid">${cards}</div></div>`;
+}
 function boardHTML(b){
   if(!b||!b.length)return '<p>No scores yet.</p>';
   return '<ol class="board">'+b.map((p,i)=>`<li><b>${i+1}</b><span class="nm">${avImg(p.a)} ${esc(p.n)}${p.w?FROG:''}</span><span class="rs">+${p.r} this round</span><span class="tt">${p.t}</span></li>`).join('')+'</ol>';
@@ -490,7 +530,7 @@ function startHost(){
     return Object.entries(H.players).map(([pid,p])=>{
       let t=0,r=0;
       H.rounds.forEach((R,ri)=>{if(ri>upto||wiped(pid,ri))return;R.qs.forEach(q=>{if(q.id===skip)return;const s=score(pid,q);t+=s;if(ri===upto)r+=s})});
-      const e={n:p.name,a:p.av||'',r:Math.round(r*2)/2,t:Math.round(t*2)/2};
+      const e={id:pid,n:p.name,a:p.av||'',r:Math.round(r*2)/2,t:Math.round(t*2)/2};
       if(frogs&&wiped(pid,upto))e.w=1;
       return e;
     }).sort((a,b)=>b.t-a.t||a.n.localeCompare(b.n));
@@ -524,10 +564,12 @@ function startHost(){
     else if(a==='next')go(ri,qi+1);
     else if(a==='back'){if(qi>0)go(ri,qi-1)}
     else if(a==='end')setS(Object.assign(base(),{phase:'roundend'}));
-    else if(a==='scores')setS(Object.assign(base(),{phase:ri>=H.rounds.length-1?'final':'scores',board:board(ri,null,true)}));
+    else if(a==='scores'){const fin=ri>=H.rounds.length-1,b=board(ri,null,true);
+      const g=fin?{r:H.rounds.map(R=>R.title),p:b.map(e=>({n:e.n,a:e.a,s:H.rounds.map((_,i)=>Math.round(roundScore(e.id,i)*2)/2)}))}:null;
+      setS(Object.assign(base(),{phase:fin?'final':'scores',board:b.map(({id,...e})=>e)},g?{graph:g}:{}));}
     else if(a==='nextround')go(ri+1,0);
     else if(a==='reopen')go(ri,qi);
-    else if(a==='showboard')setS(Object.assign({},s,{flash:board(ri,s.phase==='question'?s.qid:null)}));
+    else if(a==='showboard')setS(Object.assign({},s,{flash:board(ri,s.phase==='question'?s.qid:null).map(({id,...e})=>e)}));
     else if(a==='hideboard'){const n=Object.assign({},s);delete n.flash;setS(n)}
     else if(a==='mark'){markRound=ri;$('[data-tab=mark]').click()}
     else if(a==='copy'){navigator.clipboard&&navigator.clipboard.writeText(joinURL).then(()=>{flash('Link copied')},()=>flash('Copy failed: select the link and copy it'))}
@@ -575,7 +617,7 @@ function startHost(){
         <div class="row" style="margin-top:12px"><button class="gold" data-act="mark">Mark this round</button><button data-act="scores">Show scores</button><button class="alt" data-act="reopen">Reopen last question</button>${boardBtn}</div>`;
     }else if(s.phase==='scores'||s.phase==='final'){
       const more=s.ri<R.length-1;
-      h+=`<p class="tag">${esc(s.round)}</p><h2 class="q">${s.phase==='final'?'Final scores':'Scores so far'}</h2>${boardHTML(s.board)}
+      h+=`<p class="tag">${esc(s.round)}</p><h2 class="q">${s.phase==='final'?'Final scores':'Scores so far'}</h2>${boardHTML(s.board)}${s.phase==='final'?graphsHTML(s.graph):''}
         <div class="row" style="margin-top:16px">${more?`<button data-act="nextround">Start round ${s.ri+2}: ${esc(R[s.ri+1].title)}</button>`:''}<button class="alt" data-act="scores">Refresh scores</button><button class="alt" data-act="mark">Marking</button></div>`;
     }
     h+='</div>';
@@ -623,7 +665,7 @@ function startHost(){
     if(s.flash)return `<span class="tag">Scoreboard</span>${boardHTML(s.flash)}`;
     if(s.phase==='question')return `${s.font==='algerian'?SPONSOR:''}<span class="tag">${esc(s.round)} · Question ${s.qn} of ${s.qt}</span>${qText(s)}`;
     if(s.phase==='roundend')return `<span class="tag">${esc(s.round)}</span><p class="big q">Round over! Marking now…</p>`;
-    if(s.phase==='scores'||s.phase==='final')return `<span class="tag">${s.phase==='final'?'Final scores':esc(s.round)}</span>${boardHTML(s.board)}`;
+    if(s.phase==='scores'||s.phase==='final')return `<span class="tag">${s.phase==='final'?'Final scores':esc(s.round)}</span>${boardHTML(s.board)}${s.phase==='final'?graphsHTML(s.graph):''}`;
     return `<img class="fhead" src="${HEAD}" alt=""><span class="tag">Join the quiz</span><p style="margin:0 0 6px">Open the link in the chat, or go to this page and enter</p><p class="code">${esc(H.code)}</p>`;
   }
 
@@ -822,7 +864,7 @@ function startPlayer(){
     }else if(S.phase==='roundend'){
       st.innerHTML=`<span class="tag">${esc(S.round)}</span><p class="big q">Round over! Scores coming up.</p>`;
     }else if(S.phase==='scores'||S.phase==='final'){
-      st.innerHTML=`<span class="tag">${S.phase==='final'?'Final scores':esc(S.round)}</span><h2>${S.phase==='final'?'And the winner is… '+esc(S.board&&S.board[0]?S.board[0].n:''):'Scores so far'}</h2>${boardHTML(S.board)}`;
+      st.innerHTML=`<span class="tag">${S.phase==='final'?'Final scores':esc(S.round)}</span><h2>${S.phase==='final'?'And the winner is… '+esc(S.board&&S.board[0]?S.board[0].n:''):'Scores so far'}</h2>${boardHTML(S.board)}${S.phase==='final'?graphsHTML(S.graph):''}`;
     }else if(S.phase==='kicked'){
       st.innerHTML=`<p class="big q">You’re playing in another tab</p><p>This quiz was opened again somewhere else under your name. Reload this page to play here instead.</p>`;
     }else{
