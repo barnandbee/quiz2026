@@ -6,21 +6,24 @@
 <title>Christmas quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@400;600;700&family=Monoton&family=VT323&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#0b1c16);--card:light-dark(#fff,#132a21);--ink:light-dark(#15201b,#eef4f0);--mute:light-dark(#5a6a61,#9db3a7);--line:light-dark(#e2dcd2,#24453a);--pine:#0f3d2e;--red:#c8102e;--gold:#e8b931;--ok:#1d8a4b;--warn:#c77d00}
+:root{color-scheme:dark;--bg:#0d0620;--card:#170b31;--ink:#f6efff;--mute:#a99dd0;--line:#3a2a6e;--pine:#2b0f5e;--red:#ff2e88;--cyan:#21e6ff;--gold:#ffd23f;--ok:#2bff88;--warn:#ff9f1c;--holly:#3dff7a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Chakra Petch",system-ui,sans-serif;overflow-x:clip;
+  background-image:linear-gradient(rgba(33,230,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(33,230,255,.045) 1px,transparent 1px);background-size:44px 44px}
+h1,h2,h3,.big{font-family:Audiowide,"Chakra Petch",sans-serif;font-weight:400;line-height:1.12;margin:0}
+a{color:var(--cyan)}
 button,input,textarea{font:inherit;font-size:16px}
-button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;cursor:pointer}
-button.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
-button.gold{background:var(--gold);color:#2a1d00}
+button{min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--red);color:#fff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 14px rgba(255,46,136,.45)}
+button.alt{background:transparent;color:var(--cyan);box-shadow:inset 0 0 0 2px var(--cyan)}
+button.gold{background:var(--gold);color:#2a1600;box-shadow:0 0 14px rgba(255,210,63,.4)}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-input,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:4px;background:#0c0520;color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--cyan)}
 main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:20px;margin:0 0 16px;box-shadow:5px 5px 0 rgba(0,0,0,.45)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .mute{color:var(--mute)}
 .small{font-size:14px}
@@ -31,17 +34,22 @@ main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
 <body>
 
 <style>
-header{background:var(--pine);color:#fff;padding:38px 16px 24px;position:relative;overflow:hidden}
+header{background:linear-gradient(180deg,#05010f 0%,#1f0846 70%,#3a0d5c 100%);color:#fff;padding:40px 16px 22px;position:relative;overflow:hidden;border-bottom:3px solid var(--red);box-shadow:0 4px 24px rgba(255,46,136,.35)}
 header .in{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-header h1{font-size:clamp(34px,6vw,52px)}
-header svg{position:absolute;top:0;left:0;width:100%;height:30px;opacity:.9}
-.net{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:99px}
-.net i{width:10px;height:10px;border-radius:50%;background:var(--warn)}
-.net.on i{background:#4ade80}
+header h1{font-family:Monoton,Audiowide,sans-serif;font-size:clamp(34px,6.5vw,60px);letter-spacing:.04em;color:#ffe3f2;text-shadow:0 0 6px var(--red),0 0 18px var(--red),0 0 36px rgba(255,46,136,.6)}
+header h1 small{display:block;font-family:VT323,monospace;font-size:20px;letter-spacing:.3em;color:var(--cyan);text-shadow:0 0 8px rgba(33,230,255,.8);margin-top:4px}
+header svg{position:absolute;top:0;left:0;width:100%;height:30px}
+header svg circle{animation:twinkle 2.4s ease-in-out infinite}
+header svg circle:nth-child(2n){animation-delay:-1.2s}
+header svg circle:nth-child(3n){animation-delay:-.6s}
+@keyframes twinkle{50%{opacity:.35}}
+.net{display:inline-flex;align-items:center;gap:8px;font-family:VT323,monospace;font-size:20px;letter-spacing:.05em;background:rgba(0,0,0,.4);border:1px solid rgba(33,230,255,.4);padding:4px 12px;border-radius:3px}
+.net i{width:10px;height:10px;border-radius:50%;background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.net.on i{background:var(--ok);box-shadow:0 0 8px var(--ok)}
 </style>
 <header>
-  <svg viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q75 22 150 4 T300 4 T450 4 T600 4" fill="none" stroke="#e8b931" stroke-width="1.5"/><g><circle cx="38" cy="14" r="5" fill="#c8102e"/><circle cx="112" cy="14" r="5" fill="#e8b931"/><circle cx="188" cy="14" r="5" fill="#fff"/><circle cx="262" cy="14" r="5" fill="#c8102e"/><circle cx="338" cy="14" r="5" fill="#e8b931"/><circle cx="412" cy="14" r="5" fill="#fff"/><circle cx="488" cy="14" r="5" fill="#c8102e"/><circle cx="562" cy="14" r="5" fill="#e8b931"/></g></svg>
-  <div class="in"><h1>Christmas quiz</h1><span class="net" id="net"><i></i><span>Starting…</span></span></div>
+  <svg viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q75 22 150 4 T300 4 T450 4 T600 4" fill="none" stroke="#21e6ff" stroke-opacity=".6" stroke-width="1.5"/><g><circle cx="38" cy="14" r="5" fill="#ff2e88"/><circle cx="112" cy="14" r="5" fill="#3dff7a"/><circle cx="188" cy="14" r="5" fill="#ffd23f"/><circle cx="262" cy="14" r="5" fill="#ff2e88"/><circle cx="338" cy="14" r="5" fill="#3dff7a"/><circle cx="412" cy="14" r="5" fill="#ffd23f"/><circle cx="488" cy="14" r="5" fill="#ff2e88"/><circle cx="562" cy="14" r="5" fill="#3dff7a"/></g></svg>
+  <div class="in"><h1>Christmas quiz<small>&#10052; Player one ready &#10052;</small></h1><span class="net" id="net"><i></i><span>Starting…</span></span></div>
 </header>
 
 <main>
@@ -49,9 +57,9 @@ header svg{position:absolute;top:0;left:0;width:100%;height:30px;opacity:.9}
 <!-- Landing -->
 <style>
 #land{max-width:520px;margin:30px auto}
-#land h2{font-size:32px;margin-bottom:12px}
+#land h2{font-size:30px;margin-bottom:12px;color:var(--cyan)}
 #land form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:14px 0}
-#land input{text-transform:uppercase;letter-spacing:.1em}
+#land input{text-transform:uppercase;letter-spacing:.2em;font-family:VT323,monospace;font-size:24px;padding:8px 14px}
 </style>
 <section id="land" hidden>
   <div class="card">
@@ -65,22 +73,23 @@ header svg{position:absolute;top:0;left:0;width:100%;height:30px;opacity:.9}
 <!-- Player -->
 <style>
 #pv{max-width:640px;margin:10px auto}
-#pv h2{font-size:30px;margin-bottom:10px}
+#pv h2{font-size:28px;margin-bottom:10px}
 #jform{display:grid;gap:12px}
 #jform label{font-weight:700}
-.stage{text-align:center;padding:28px 18px}
-.stage .tag{display:inline-block;background:var(--pine);color:#fff;border-radius:99px;padding:4px 14px;font-weight:800;font-size:14px;margin-bottom:14px}
-.stage .q{font-size:clamp(26px,5vw,38px)}
+.stage{text-align:center;padding:28px 18px;border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 0 24px rgba(255,46,136,.25),5px 5px 0 rgba(0,0,0,.45)}
+.stage .tag{display:inline-block;background:transparent;color:var(--cyan);border:2px solid var(--cyan);border-radius:3px;padding:0 12px;font-family:VT323,monospace;font-size:21px;letter-spacing:.08em;margin-bottom:14px;text-shadow:0 0 6px rgba(33,230,255,.6)}
+.stage .q{font-size:clamp(24px,5vw,36px)}
+.stage h2{color:var(--gold)}
 #aform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 #pmsg{min-height:1.5em;font-weight:700;margin:10px 0 0}
-#pmsg.ok{color:var(--ok)}#pmsg.bad{color:var(--red)}
+#pmsg.ok{color:var(--ok)}#pmsg.bad{color:var(--red)}#pmsg.warn{color:var(--warn)}
 ol.board{list-style:none;padding:0;margin:14px 0 0;text-align:left}
-ol.board li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
-ol.board li b{font-family:"Lilita One";font-weight:400;font-size:22px;color:var(--red)}
-ol.board li:first-child b{color:var(--gold)}
-ol.board .rs{color:var(--mute);font-size:14px}
-ol.board .tt{font-weight:800;font-size:20px}
-.linkbtn{background:none;color:var(--mute);min-height:44px;padding:0;text-decoration:underline;font-weight:700}
+ol.board li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px dashed var(--line)}
+ol.board li b{font-family:Audiowide;font-weight:400;font-size:22px;color:var(--red);text-shadow:0 0 8px rgba(255,46,136,.6)}
+ol.board li:first-child b{color:var(--gold);text-shadow:0 0 8px rgba(255,210,63,.7)}
+ol.board .rs{color:var(--mute);font-size:14px;font-family:VT323,monospace;font-size:19px}
+ol.board .tt{font-family:VT323,monospace;font-size:30px;line-height:1;color:var(--cyan)}
+.linkbtn{background:none;color:var(--mute);min-height:44px;padding:0;text-decoration:underline;font-weight:700;box-shadow:none;text-transform:none;letter-spacing:0}
 </style>
 <section id="pv" hidden>
   <div class="card" id="pjoin">
@@ -101,40 +110,47 @@ ol.board .tt{font-weight:800;font-size:20px}
 <style>
 #hv .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
 #hv .tabs button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
-#hv .tabs button[aria-selected=true]{background:var(--pine);color:#fff;box-shadow:none}
+#hv .tabs button[aria-selected=true]{background:var(--cyan);color:#05121a;box-shadow:0 0 14px rgba(33,230,255,.45)}
 .join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
-.join code{font-size:15px;overflow-wrap:anywhere;background:var(--bg);padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
-.now .tag{font-weight:800;color:var(--red);font-size:14px}
-.now .q{font-size:clamp(24px,4vw,34px);margin:6px 0 8px}
-.key{display:inline-block;background:color-mix(in srgb,var(--gold) 25%,transparent);border-radius:8px;padding:2px 10px;font-weight:700}
+.join code{font-family:VT323,monospace;font-size:21px;overflow-wrap:anywhere;background:#0c0520;color:var(--ok);padding:6px 12px;border-radius:3px;border:1px solid var(--line)}
+.now .tag{font-family:VT323,monospace;color:var(--red);font-size:21px;letter-spacing:.06em;margin:0}
+.now .q{font-size:clamp(22px,4vw,32px);margin:6px 0 8px}
+.key{display:inline-block;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold);border-radius:3px;padding:2px 10px;font-weight:700}
 .ppl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.ppl span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;font-size:15px}
+.ppl span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:3px;padding:5px 12px;font-weight:700;font-size:15px}
 .ppl span i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
-.ppl span.on i{background:#22c55e}
-.ppl span.done{background:color-mix(in srgb,var(--ok) 18%,transparent);border-color:var(--ok)}
-.mq{border-top:1px solid var(--line);padding:14px 0}
+.ppl span.on i{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.ppl span.done{background:color-mix(in srgb,var(--ok) 15%,transparent);border-color:var(--ok)}
+.flashing{display:inline-block;color:var(--gold);font-family:VT323,monospace;font-size:20px;margin:10px 0 0}
+.mq{border-top:1px dashed var(--line);padding:14px 0}
 .mq:first-of-type{border-top:0}
-.mq h3{font-family:Nunito;font-weight:800;font-size:17px;margin-bottom:4px}
+.mq h3{font-family:"Chakra Petch";font-weight:700;font-size:17px;margin-bottom:4px}
 .mr{display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}
 .mr .who{font-weight:700;overflow-wrap:anywhere}
 .mr .a{overflow-wrap:anywhere}
 .mr .a.blank{color:var(--mute);font-style:italic}
 .mr button{min-width:64px;padding:0 10px}
-.mr button.y{background:var(--ok)}
+.mr button.y{background:var(--ok);color:#03240f;box-shadow:0 0 10px rgba(43,255,136,.35)}
 .mr button.n{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .mr button.c{box-shadow:inset 0 0 0 3px var(--warn)}
 .rsel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .rsel button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);min-height:40px}
-.rsel button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:none}
+.rsel button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 0 12px rgba(255,46,136,.45)}
 #qtext{min-height:340px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.5}
-pre.eg{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;overflow-x:auto;white-space:pre}
-.screen{min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--pine);color:#fff;border-radius:22px;padding:30px 24px}
-.screen .tag{background:var(--red);border-radius:99px;padding:6px 16px;font-weight:800;margin-bottom:22px}
-.screen .q{font-size:clamp(30px,5.5vw,60px);max-width:22ch}
-.screen .code{font-family:"Lilita One";font-size:clamp(50px,10vw,110px);letter-spacing:.12em;color:var(--gold)}
-.screen ol.board{width:min(560px,100%)}
-.screen ol.board li{border-color:rgba(255,255,255,.2)}
-.screen ol.board .rs{color:#cfe3d8}
+#exptext{margin-top:12px;min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:pre}
+pre.eg{background:#0c0520;border:1px solid var(--line);border-radius:4px;padding:12px;font-size:14px;overflow-x:auto;white-space:pre;color:var(--ok)}
+.screen{min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;border-radius:8px;padding:30px 24px;position:relative;overflow:hidden;isolation:isolate;border:2px solid var(--red);
+  background:radial-gradient(circle at 50% 78%,#ffd23f 0,#ff6a3d 9%,#ff2e88 17%,transparent 30%),linear-gradient(180deg,#05010f 0%,#1d0745 45%,#5a0f6e 70%,#14052b 70.2%,#14052b 100%)}
+.screen::after{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:30%;z-index:-1;
+  background:linear-gradient(rgba(33,230,255,.7) 2px,transparent 2px) 0 0/100% 34px,linear-gradient(90deg,rgba(33,230,255,.7) 2px,transparent 2px) 0 0/60px 100%;
+  transform:perspective(260px) rotateX(58deg);transform-origin:50% 100%;opacity:.55}
+.screen::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);pointer-events:none}
+.screen .tag{background:rgba(0,0,0,.45);color:var(--cyan);border:2px solid var(--cyan);border-radius:3px;padding:2px 16px;font-family:VT323,monospace;font-size:26px;letter-spacing:.08em;margin-bottom:22px;text-shadow:0 0 8px rgba(33,230,255,.8)}
+.screen .q{font-size:clamp(28px,5vw,56px);max-width:22ch;text-shadow:0 0 10px rgba(255,46,136,.8),0 3px 0 #000}
+.screen .code{font-family:Monoton,Audiowide;font-size:clamp(50px,10vw,110px);letter-spacing:.12em;color:var(--gold);text-shadow:0 0 10px var(--gold),0 0 30px rgba(255,210,63,.6)}
+.screen ol.board{width:min(560px,100%);background:rgba(5,1,15,.7);border:2px solid var(--cyan);border-radius:4px;padding:6px 14px}
+.screen ol.board li{border-color:rgba(255,255,255,.18)}
+.screen ol.board .rs{color:#d6c9ff}
 .danger{background:transparent;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
 </style>
 <section id="hv" hidden>
@@ -149,7 +165,7 @@ pre.eg{background:var(--bg);border:1px solid var(--line);border-radius:10px;padd
   <div id="t-screen" hidden><div class="screen" id="scr"></div><p class="small mute">Share this tab on Zoom. It never shows the answers.</p></div>
   <div id="t-qs" hidden>
     <div class="card">
-      <h2 style="font-size:28px;margin-bottom:8px">Your questions</h2>
+      <h2 style="font-size:26px;margin-bottom:8px">Your questions</h2>
       <p class="mute">Start each round with a line beginning <b>#</b>. Put the answer after <b>=</b>, and separate alternative accepted answers with <b>/</b>. Answers are only ever kept on this computer.</p>
       <pre class="eg"># Round 1: Christmas films
 Who plays Buddy in Elf? = Will Ferrell / Ferrell
@@ -169,9 +185,12 @@ Picture 1 = Rudolph / Rudolf</pre>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const mkStore=S=>({get(k){try{return JSON.parse(S().getItem(k))}catch(e){return null}},set(k,v){try{S().setItem(k,JSON.stringify(v))}catch(e){}}});
+const store=mkStore(()=>localStorage);
+const sess=mkStore(()=>sessionStorage);
 const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>AL[b%32]).join('');
+const cleanId=s=>String(s||'').replace(/[^A-Za-z0-9]/g,'').slice(0,40);
 const PREFIX='xmasquiz-v1-';
 const params=new URLSearchParams(location.search);
 const IS_HOST=params.has('host');
@@ -215,13 +234,28 @@ function startHost(){
   const H=Object.assign({code:rid(4),qtext:'',rounds:[],players:{},marks:{},state:{phase:'lobby'}},store.get('xq_host')||{});
   const save=()=>store.set('xq_host',H);
   save();
-  const conns=new Map(); // conn -> pid
+  const conns=new Map(); // conn -> pid (only after hello)
+  const seen=new Map();  // conn -> time of last message
   const joinURL=location.origin+location.pathname+'?join='+H.code;
-  let tab='run',markRound=null,resetArm=false,peer=null;
+  let tab='run',markRound=null,resetArm=false,peer=null,everOpen=false;
+  let grace={qid:null,until:0}; // answers still accepted for a few seconds after moving on
+  let exportText='',expMsg='';
+
+  // If another host tab saves, take its copy so this tab never writes stale data back.
+  window.addEventListener('storage',e=>{
+    if(e.key!=='xq_host'||!e.newValue)return;
+    const v=store.get('xq_host');if(!v)return;
+    Object.keys(H).forEach(k=>delete H[k]);Object.assign(H,v);
+    if(document.activeElement!==$('#qtext'))$('#qtext').value=H.qtext;
+    render();
+  });
 
   $('#qtext').value=H.qtext;
   $('#qsave').onclick=()=>{
     const txt=$('#qtext').value;const r=parse(txt);
+    const shape=x=>(x||[]).map(R=>R.qs.length).join(',');
+    const answered=Object.values(H.players).some(p=>Object.keys(p.a).length);
+    if(answered&&shape(r)!==shape(H.rounds)&&!confirm('Players have already answered, and this changes the number of rounds or questions.\n\nAnswers are matched to questions by position, so answers after the change could end up against the wrong question. Fixing typos is safe.\n\nSave anyway?'))return;
     H.qtext=txt;H.rounds=r;save();
     const n=r.reduce((s,x)=>s+x.qs.length,0);
     $('#qmsg').textContent=n?`Saved: ${r.length} round${r.length>1?'s':''}, ${n} questions.`:'Nothing to save yet. Check the format above.';
@@ -235,52 +269,89 @@ function startHost(){
     render();
   });
 
+  function dropConn(c){const had=conns.delete(c);seen.delete(c);if(had)render()}
   function startPeer(){
-    setNet('Connecting…');
-    peer=new Peer(PREFIX+H.code,{debug:1});
-    peer.on('open',()=>{setNet('Live · code '+H.code,true)});
-    peer.on('connection',c=>{
-      c.on('data',d=>onMsg(c,d));
-      c.on('close',()=>{conns.delete(c);render()});
-      c.on('error',()=>{conns.delete(c);render()});
+    if(peer&&!peer.destroyed){try{peer.destroy()}catch(e){}}
+    setNet('Connecting…');everOpen=false;
+    const p=new Peer(PREFIX+H.code,{debug:1});peer=p;
+    p.on('open',()=>{if(p!==peer)return;everOpen=true;setNet('Live · code '+H.code,true)});
+    p.on('connection',c=>{
+      seen.set(c,Date.now());
+      c.on('data',d=>{seen.set(c,Date.now());onMsg(c,d)});
+      c.on('close',()=>dropConn(c));
+      c.on('error',()=>dropConn(c));
     });
-    peer.on('disconnected',()=>{setNet('Reconnecting…');setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},2000)});
-    peer.on('error',e=>{
-      if(e.type==='unavailable-id'){setNet('Reclaiming quiz code…');try{peer.destroy()}catch(x){}setTimeout(startPeer,5000)}
-      else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'||e.type==='socket-closed'){setNet('Connection trouble, retrying…');setTimeout(()=>{try{peer.reconnect()}catch(x){}},4000)}
-      else if(e.type==='browser-incompatible'){setNet('This browser can’t host. Try Chrome.')}
+    // Losing the signalling server does not drop players who are already connected,
+    // so never destroy the peer here: the watchdog below reconnects with the same code.
+    p.on('disconnected',()=>{if(p===peer)setNet('Reconnecting…')});
+    p.on('error',e=>{
+      if(p!==peer)return;
+      if(e.type==='unavailable-id'&&!everOpen)setNet('Quiz code busy. Is the host screen open in another tab? Retrying…');
+      else if(e.type==='browser-incompatible')setNet('This browser can’t host. Try Chrome.');
+      else if(e.type!=='peer-unavailable')setNet('Connection trouble, retrying…');
     });
   }
+  // Watchdog: keeps the host registered, and drops players who have gone silent.
+  setInterval(()=>{
+    if(typeof Peer==='undefined'||!peer)return;
+    if(peer.destroyed){startPeer();return} // PeerJS destroys the peer if the very first connection fails
+    if(peer.disconnected){try{peer.reconnect()}catch(e){}}
+    const now=Date.now();
+    conns.forEach((pid,c)=>{if(now-(seen.get(c)||0)>25000){try{c.close()}catch(e){}dropConn(c)}});
+  },4000);
 
-  function pub(){const s=Object.assign({},H.state);return s}
   function sendState(c){
     if(!c.open)return;
-    const pid=conns.get(c);
-    const mine=pid&&H.players[pid]&&H.state.qid?(H.players[pid].a[H.state.qid]||''):'';
-    try{c.send({t:'state',s:pub(),mine})}catch(e){}
+    const pid=conns.get(c);const p=pid&&H.players[pid];
+    const mine=p&&H.state.qid?(p.a[H.state.qid]||''):'';
+    try{c.send({t:'state',s:H.state,mine,you:p?p.name:''})}catch(e){}
   }
   const broadcast=()=>conns.forEach((_,c)=>sendState(c));
 
+  function uniqName(n,pid){
+    const taken=new Set(Object.entries(H.players).filter(([id])=>id!==pid).map(([,p])=>p.name.toLowerCase()));
+    if(!taken.has(n.toLowerCase()))return n;
+    let i=2;while(taken.has((n+' '+i).toLowerCase()))i++;return n+' '+i;
+  }
+
   function onMsg(c,d){
     if(!d||typeof d!=='object')return;
-    if(d.t==='hello'&&typeof d.pid==='string'){
-      const pid=d.pid.slice(0,40);const name=String(d.name||'Player').slice(0,24).trim()||'Player';
-      if(!H.players[pid])H.players[pid]={name,a:{}};
-      H.players[pid].name=name;
+    if(d.t==='ping'){try{c.send({t:'pong'})}catch(e){}return}
+    if(d.t==='hello'){
+      let pid=cleanId(d.pid);if(!pid)return;
+      const name=String(d.name||'').trim().slice(0,24)||'Player';
+      if(!H.players[pid]){
+        // A player who closed the tab and came back gets a new id: give them their old scores back.
+        const lc=name.toLowerCase(),same=id=>H.players[id].name.toLowerCase()===lc;
+        const on=new Set([...conns].filter(([o])=>o!==c).map(([,p])=>p));
+        const prev=cleanId(d.prev);
+        const claim=(prev&&H.players[prev]&&same(prev))?prev:Object.keys(H.players).find(id=>same(id)&&!on.has(id));
+        if(claim){pid=claim;try{c.send({t:'pid',pid})}catch(e){}}
+        else H.players[pid]={name,a:{}};
+      }
+      H.players[pid].name=uniqName(name,pid);
+      // Same player connected twice (e.g. two tabs): the newest connection wins.
+      conns.forEach((p,o)=>{if(p===pid&&o!==c){try{o.send({t:'kicked'})}catch(e){}conns.delete(o);seen.delete(o);setTimeout(()=>{try{o.close()}catch(e){}},500)}});
       conns.set(c,pid);save();sendState(c);render();
     }else if(d.t==='ans'){
       const pid=conns.get(c);if(!pid||!H.players[pid])return;
-      if(H.state.phase==='question'&&d.qid===H.state.qid){
-        const text=String(d.text||'').slice(0,200);
-        H.players[pid].a[d.qid]=text;save();
-        try{c.send({t:'ack',qid:d.qid,text})}catch(e){}
+      const qid=String(d.qid||'');
+      const open=(H.state.phase==='question'&&qid===H.state.qid)||(qid&&qid===grace.qid&&Date.now()<grace.until);
+      if(open){
+        const text=String(d.text||'').trim().slice(0,200);
+        H.players[pid].a[qid]=text;save();
+        try{c.send({t:'ack',qid,text})}catch(e){}
         render();
-      }else{try{c.send({t:'late'})}catch(e){}}
+      }else{try{c.send({t:'late',qid})}catch(e){}}
     }
   }
 
   const online=()=>new Set(conns.values());
-  function setS(s){H.state=s;save();broadcast();render()}
+  function setS(s){
+    const old=H.state;
+    if(old.phase==='question'&&(s.phase!=='question'||s.qid!==old.qid))grace={qid:old.qid,until:Date.now()+4000};
+    H.state=s;save();broadcast();render();
+  }
   function go(ri,qi){
     const R=H.rounds[ri],q=R&&R.qs[qi];if(!q)return;
     setS({phase:'question',ri,qi,rn:ri+1,rt:H.rounds.length,round:R.title,qn:qi+1,qt:R.qs.length,text:q.text,qid:q.id});
@@ -291,12 +362,34 @@ function startHost(){
     if(o===0||o===1)return o;
     return judge(H.players[pid].a[q.id],q.ans)==='right'?1:0;
   }
-  function board(upto){
+  function board(upto,skip){
     return Object.entries(H.players).map(([pid,p])=>{
       let t=0,r=0;
-      H.rounds.forEach((R,ri)=>{if(ri>upto)return;R.qs.forEach(q=>{const s=score(pid,q);t+=s;if(ri===upto)r+=s})});
+      H.rounds.forEach((R,ri)=>{if(ri>upto)return;R.qs.forEach(q=>{if(q.id===skip)return;const s=score(pid,q);t+=s;if(ri===upto)r+=s})});
       return{n:p.name,r,t};
     }).sort((a,b)=>b.t-a.t||a.n.localeCompare(b.n));
+  }
+
+  function buildExport(){
+    const ids=Object.keys(H.players),R=H.rounds,L=[],line='='.repeat(48);
+    L.push('CHRISTMAS QUIZ RESULTS','Exported '+new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+' · quiz code '+H.code,'');
+    L.push('TOTAL SCORES (all rounds)');
+    if(!ids.length)L.push('  No players.');
+    if(R.length)board(R.length-1).forEach((p,i)=>L.push(`  ${i+1}. ${p.n}: ${p.t}`));
+    R.forEach((Rd,ri)=>{
+      L.push('',line,`ROUND ${ri+1}: ${Rd.title}`,line);
+      Rd.qs.forEach((q,qi)=>{
+        L.push('',`Q${qi+1}. ${q.text}`,`    Accepted: ${q.ans.join(' / ')||'(mark by hand)'}`);
+        ids.forEach(id=>{const a=H.players[id].a[q.id];L.push(`    ${H.players[id].name}: ${a?a:'(no answer)'}  [${score(id,q)}]`)});
+      });
+      if(ids.length)L.push('','  Round totals: '+ids.map(id=>`${H.players[id].name} ${Rd.qs.reduce((s,q)=>s+score(id,q),0)}`).join(', '));
+    });
+    return L.join('\n');
+  }
+  async function copyText(t){
+    try{await navigator.clipboard.writeText(t);return true}catch(e){}
+    const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok;
   }
 
   function act(a){
@@ -308,11 +401,18 @@ function startHost(){
     else if(a==='scores')setS(Object.assign(base(),{phase:ri>=H.rounds.length-1?'final':'scores',board:board(ri)}));
     else if(a==='nextround')go(ri+1,0);
     else if(a==='reopen')go(ri,qi);
+    else if(a==='showboard')setS(Object.assign({},s,{flash:board(ri,s.phase==='question'?s.qid:null)}));
+    else if(a==='hideboard'){const n=Object.assign({},s);delete n.flash;setS(n)}
     else if(a==='mark'){markRound=ri;$('[data-tab=mark]').click()}
     else if(a==='copy'){navigator.clipboard&&navigator.clipboard.writeText(joinURL).then(()=>{flash('Link copied')},()=>flash('Copy failed: select the link and copy it'))}
+    else if(a==='export'){
+      exportText=buildExport();expMsg='Copying…';render();
+      copyText(exportText).then(ok=>{expMsg=ok?'Copied. Paste it somewhere safe (email, notes).':'Couldn’t copy automatically. Select the text below and copy it.';render();
+        if(!ok){const t=$('#exptext');if(t){t.focus();t.select()}}});
+    }
     else if(a==='reset'){
       if(!resetArm){resetArm=true;render();setTimeout(()=>{resetArm=false;render()},5000);return}
-      resetArm=false;H.players={};H.marks={};conns.forEach((pid,c)=>{try{c.close()}catch(e){}});conns.clear();setS({phase:'lobby'});
+      resetArm=false;H.players={};H.marks={};exportText='';conns.forEach((pid,c)=>{try{c.close()}catch(e){}});conns.clear();seen.clear();setS({phase:'lobby'});
     }
   }
   let flashMsg='';function flash(m){flashMsg=m;render();setTimeout(()=>{flashMsg='';render()},2500)}
@@ -332,19 +432,21 @@ function startHost(){
       <div class="join"><code>${esc(joinURL)}</code><button data-act="copy">Copy</button></div>
       <p class="small mute" style="margin:8px 0 0">${esc(flashMsg)||'Paste this into the Zoom chat. Keep this tab open and your computer awake for the whole quiz.'}</p></div>`;
     if(!R.length){return h+`<div class="card"><p>Add your questions in the <b>Questions</b> tab to get started.</p></div>`}
-    const ans=n=>Object.values(H.players).filter(p=>p.a[s.qid]).length;
+    const ans=()=>Object.values(H.players).filter(p=>p.a[s.qid]).length;
+    const boardBtn=s.flash?'<button class="gold" data-act="hideboard">Hide scoreboard</button>':'<button class="alt" data-act="showboard">Flash scoreboard</button>';
+    const flashNote=s.flash?'<p class="flashing">&#9654; Scoreboard is showing on players’ screens and the Zoom screen</p>':'';
     h+='<div class="card now">';
     if(s.phase==='lobby'){
-      h+=`<p class="tag">Waiting to start</p><h2 class="q">${R.length} rounds ready</h2>${playersHTML()}<div class="row" style="margin-top:16px"><button data-act="start">Start round 1</button></div>`;
+      h+=`<p class="tag">Waiting to start</p><h2 class="q">${R.length} round${R.length>1?'s':''} ready</h2>${playersHTML()}<div class="row" style="margin-top:16px"><button data-act="start">Start round 1</button></div>`;
     }else if(s.phase==='question'){
-      const q=R[s.ri]&&R[s.ri].qs[s.qi];const last=s.qi>=R[s.ri].qs.length-1;
+      const q=R[s.ri]&&R[s.ri].qs[s.qi];const last=!R[s.ri]||s.qi>=R[s.ri].qs.length-1;
       h+=`<p class="tag">${esc(s.round)} · Question ${s.qn} of ${s.qt}</p><h2 class="q">${esc(s.text)}</h2>
         <p>Answer: <span class="key">${esc(q&&q.ans.length?q.ans.join(' / '):'(mark by hand)')}</span></p>
-        <p class="mute small" style="margin:12px 0 0">${ans()} of ${Object.keys(H.players).length} answered</p>${playersHTML(s.qid)}
-        <div class="row" style="margin-top:16px">${s.qi>0?'<button class="alt" data-act="back">← Back</button>':''}${last?'<button data-act="end">End round</button>':'<button data-act="next">Next question →</button>'}</div>`;
+        <p class="mute small" style="margin:12px 0 0">${ans()} of ${Object.keys(H.players).length} answered</p>${playersHTML(s.qid)}${flashNote}
+        <div class="row" style="margin-top:16px">${s.qi>0?'<button class="alt" data-act="back">← Back</button>':''}${last?'<button data-act="end">End round</button>':'<button data-act="next">Next question →</button>'}${boardBtn}</div>`;
     }else if(s.phase==='roundend'){
-      h+=`<p class="tag">${esc(s.round)}</p><h2 class="q">Round over</h2><p>Check the marking, then show everyone the scores.</p>
-        <div class="row" style="margin-top:12px"><button class="gold" data-act="mark">Mark this round</button><button data-act="scores">Show scores</button><button class="alt" data-act="reopen">Reopen last question</button></div>`;
+      h+=`<p class="tag">${esc(s.round)}</p><h2 class="q">Round over</h2><p>Check the marking, then show everyone the scores.</p>${flashNote}
+        <div class="row" style="margin-top:12px"><button class="gold" data-act="mark">Mark this round</button><button data-act="scores">Show scores</button><button class="alt" data-act="reopen">Reopen last question</button>${boardBtn}</div>`;
     }else if(s.phase==='scores'||s.phase==='final'){
       const more=s.ri<R.length-1;
       h+=`<p class="tag">${esc(s.round)}</p><h2 class="q">${s.phase==='final'?'Final scores':'Scores so far'}</h2>${boardHTML(s.board)}
@@ -352,6 +454,9 @@ function startHost(){
     }
     h+='</div>';
     if(s.phase!=='lobby')h+=`<div class="card"><h3 style="font-size:20px;margin-bottom:4px">Players</h3>${playersHTML()}</div>`;
+    h+=`<div class="card"><h3 style="font-size:20px;margin-bottom:4px">Backup</h3><p class="small mute" style="margin-top:0">Copies every player’s answers, marks and scores as plain text. Paste it into an email or notes app at the end of each round.</p>
+      <div class="row"><button class="gold" data-act="export">Export results</button><span class="small mute">${esc(expMsg)}</span></div>
+      ${exportText?`<textarea id="exptext" readonly aria-label="Exported results">${esc(exportText)}</textarea>`:''}</div>`;
     h+=`<div class="card"><p class="small mute" style="margin-top:0">Done a test run? This clears every player, answer and mark. Your questions stay.</p><button class="danger" data-act="reset">${resetArm?'Tap again to clear everything':'Reset players and answers'}</button></div>`;
     return h;
   }
@@ -382,6 +487,7 @@ function startHost(){
 
   function renderScreen(){
     const s=H.state;
+    if(s.flash)return `<span class="tag">Scoreboard</span>${boardHTML(s.flash)}`;
     if(s.phase==='question')return `<span class="tag">${esc(s.round)} · Question ${s.qn} of ${s.qt}</span><p class="big q">${esc(s.text)}</p>`;
     if(s.phase==='roundend')return `<span class="tag">${esc(s.round)}</span><p class="big q">Round over! Marking now…</p>`;
     if(s.phase==='scores'||s.phase==='final')return `<span class="tag">${s.phase==='final'?'Final scores':esc(s.round)}</span>${boardHTML(s.board)}`;
@@ -414,17 +520,25 @@ function startHost(){
 /* ================= PLAYER ================= */
 function startPlayer(){
   $('#pv').hidden=false;
-  const me=Object.assign({pid:rid(12),name:''},store.get('xq_me')||{});
-  store.set('xq_me',me);
-  let peer=null,conn=null,S={phase:'lobby'},lastQid=null,submitted='',retryT=null,started=false;
+  // The player id lives in sessionStorage: it survives a refresh, but two tabs
+  // (two people sharing a computer) get separate ids.
+  const SK='xq_me_'+ROOM;
+  const me=Object.assign({pid:rid(12),name:''},sess.get(SK)||{});
+  const last=store.get('xq_me')||{};
+  const prev=last.room===ROOM&&last.pid&&last.pid!==me.pid?last.pid:'';
+  const saveMe=()=>{sess.set(SK,me);store.set('xq_me',{name:me.name,room:ROOM,pid:me.pid})};
+  let peer=null,conn=null,S={phase:'lobby'},lastQid,submitted='',pending=null,pendAt=0,retryT=null,started=false,stopped=false,lastRx=0,connAt=0;
+  const OK='Answer in ✓ You can change it until the next question.';
 
-  function showJoin(){$('#pjoin').hidden=false;$('#pplay').hidden=true;$('#jname').value=me.name;setTimeout(()=>$('#jname').focus(),50)}
+  function showJoin(){$('#pjoin').hidden=false;$('#pplay').hidden=true;$('#jname').value=me.name||last.name||'';setTimeout(()=>$('#jname').focus(),50)}
   function showPlay(){$('#pjoin').hidden=true;$('#pplay').hidden=false;$('#pname').textContent=me.name}
+  const send=d=>{if(conn&&conn.open){try{conn.send(d);return true}catch(e){}}return false};
+  const hello=()=>send({t:'hello',pid:me.pid,name:me.name,prev});
 
   $('#jform').addEventListener('submit',e=>{
     e.preventDefault();const n=$('#jname').value.trim().slice(0,24);if(!n)return;
-    me.name=n;store.set('xq_me',me);showPlay();
-    if(!started){started=true;startPeer()}else if(conn&&conn.open)conn.send({t:'hello',pid:me.pid,name:me.name});
+    me.name=n;saveMe();showPlay();
+    if(!started){started=true;startPeer()}else hello();
     render();
   });
   $('#pchg').onclick=showJoin;
@@ -433,53 +547,96 @@ function startPlayer(){
     e.preventDefault();
     const v=$('#ans').value.trim();if(!v)return;
     if(S.phase!=='question'){msg('This question has closed.','bad');return}
-    if(!conn||!conn.open){msg('Not connected. Reconnecting, then try again.','bad');return}
-    try{conn.send({t:'ans',qid:S.qid,text:v});msg('Sending…')}catch(x){msg('Could not send. Try again.','bad')}
+    pending={qid:S.qid,text:v};pendAt=Date.now();
+    if(send({t:'ans',qid:S.qid,text:v}))msg('Sending…');
+    else msg('Connection dropped. Your answer will be sent as soon as it reconnects.','warn');
+  });
+  $('#ans').addEventListener('input',()=>{
+    if(S.phase!=='question'||pending)return;
+    const v=$('#ans').value.trim();
+    if(v&&v!==submitted)msg(submitted?'Changed but not sent: press Submit.':'Not sent yet: press Submit.','warn');
+    else msg(v?OK:'',v?'ok':'');
   });
 
   function msg(t,c){const m=$('#pmsg');m.textContent=t;m.className=c||''}
 
   function startPeer(){
+    if(stopped)return;
     if(typeof Peer==='undefined'){setNet('Could not load. Check your internet and reload.');return}
+    if(peer&&!peer.destroyed){try{peer.destroy()}catch(e){}}
     setNet('Connecting…');
-    peer=new Peer({debug:1});
-    peer.on('open',connect);
-    peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
-    peer.on('error',e=>{
+    const p=new Peer({debug:1});peer=p;
+    p.on('open',()=>{if(p===peer&&!(conn&&conn.open))connect()});
+    p.on('disconnected',()=>{setTimeout(()=>{if(p===peer&&p.disconnected&&!p.destroyed){try{p.reconnect()}catch(e){}}},2000)});
+    p.on('error',e=>{
+      if(p!==peer)return;
       if(e.type==='peer-unavailable')setNet('Can’t find the quiz. Is the host’s page open?');
       else setNet('Connection trouble, retrying…');
-      retry();
+      if(!(conn&&conn.open))retry();
     });
   }
   function connect(){
     clearTimeout(retryT);
-    if(conn){try{conn.close()}catch(e){}}
-    conn=peer.connect(PREFIX+ROOM,{reliable:true});
-    const c=conn;
-    c.on('open',()=>{setNet('Connected',true);c.send({t:'hello',pid:me.pid,name:me.name})});
-    c.on('data',onData);
-    c.on('close',()=>{if(c===conn){setNet('Reconnecting…');retry()}});
-    c.on('error',()=>{if(c===conn)retry()});
+    if(stopped)return;
+    if(conn){const o=conn;conn=null;try{o.close()}catch(e){}}
+    if(!peer||peer.destroyed||!peer.open){retry();return}
+    const c=peer.connect(PREFIX+ROOM,{reliable:true});conn=c;connAt=Date.now();
+    c.on('open',()=>{if(c!==conn)return;connAt=0;lastRx=Date.now();setNet('Connected',true);hello()});
+    c.on('data',d=>{if(c===conn)onData(d)});
+    c.on('close',()=>{if(c===conn){conn=null;setNet('Reconnecting…');retry()}});
+    c.on('error',()=>{if(c===conn){conn=null;retry()}});
   }
   function retry(){
-    clearTimeout(retryT);
+    clearTimeout(retryT);if(stopped)return;
     retryT=setTimeout(()=>{
       if(!peer||peer.destroyed){startPeer();return}
       if(peer.disconnected){try{peer.reconnect()}catch(e){}}
       if(peer.open)connect();else retry();
     },3000);
   }
+  // Heartbeat: spots a dead connection within ~12s, and resends answers that weren't confirmed.
+  function tick(){
+    if(stopped||!started||!peer)return;
+    const now=Date.now();
+    if(peer.disconnected&&!peer.destroyed){try{peer.reconnect()}catch(e){}}
+    if(conn&&conn.open){
+      send({t:'ping'});
+      if(now-lastRx>12000){setNet('Reconnecting…');connect();return}
+      if(pending&&now-pendAt>5000){pendAt=now;send({t:'ans',qid:pending.qid,text:pending.text});msg('Still sending…','warn')}
+    }else if(conn&&connAt&&now-connAt>12000){connect()}
+  }
+  setInterval(tick,2000);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden||!conn||!conn.open)return;
+    lastRx=Math.max(lastRx,Date.now()-9000); // timers may have been paused in the background: allow a moment for a reply
+    send({t:'ping'});
+  });
 
   function onData(d){
+    lastRx=Date.now();
     if(!d||typeof d!=='object')return;
     if(d.t==='state'){
       S=d.s||{phase:'lobby'};
-      if(S.qid!==lastQid){lastQid=S.qid;submitted=d.mine||'';$('#ans').value=submitted;msg(submitted?'Your answer is in. You can change it until the next question.':'','ok')}
+      if(d.you)$('#pname').textContent=d.you;
+      if(S.qid!==lastQid){lastQid=S.qid;submitted=d.mine||'';$('#ans').value=submitted;msg(submitted?OK:'','ok')}
+      if(pending){
+        if(pending.qid===S.qid&&d.mine===pending.text){pending=null;submitted=d.mine;msg(OK,'ok')}
+        else{pendAt=Date.now();send({t:'ans',qid:pending.qid,text:pending.text})}
+      }
       render();
     }else if(d.t==='ack'){
-      submitted=d.text;msg('Answer in ✓ You can change it until the next question.','ok');
+      if(pending&&pending.qid===d.qid)pending=null;
+      if(d.qid===S.qid){submitted=d.text;msg(OK,'ok')}
+      else msg('Your last answer got in just in time ✓','ok');
     }else if(d.t==='late'){
-      msg('Too late, that question has closed.','bad');
+      if(pending&&(!d.qid||pending.qid===d.qid))pending=null;
+      msg(d.qid&&d.qid!==S.qid?'Your answer to the last question arrived too late.':'Too late, that question has closed.','bad');
+    }else if(d.t==='pid'){
+      me.pid=cleanId(d.pid)||me.pid;saveMe();
+    }else if(d.t==='kicked'){
+      stopped=true;clearTimeout(retryT);
+      const c=conn;conn=null;try{c&&c.close()}catch(e){}
+      setNet('Playing in another tab');S={phase:'kicked'};render();
     }
   }
 
@@ -487,12 +644,16 @@ function startPlayer(){
     const st=$('#pstage');const open=S.phase==='question';
     $('#pansw').hidden=!open;
     $('#ans').disabled=!open;$('#abtn').disabled=!open;
-    if(S.phase==='question'){
+    if(S.flash){
+      st.innerHTML=`<span class="tag">Scoreboard</span><h2>Scores so far</h2>${boardHTML(S.flash)}${open?`<p class="small mute" style="margin:14px 0 0">Still open: <b>${esc(S.text)}</b></p>`:''}`;
+    }else if(S.phase==='question'){
       st.innerHTML=`<span class="tag">${esc(S.round)} · Question ${S.qn} of ${S.qt}</span><p class="big q">${esc(S.text)}</p>`;
     }else if(S.phase==='roundend'){
       st.innerHTML=`<span class="tag">${esc(S.round)}</span><p class="big q">Round over! Scores coming up.</p>`;
     }else if(S.phase==='scores'||S.phase==='final'){
       st.innerHTML=`<span class="tag">${S.phase==='final'?'Final scores':esc(S.round)}</span><h2>${S.phase==='final'?'And the winner is… '+esc(S.board&&S.board[0]?S.board[0].n:''):'Scores so far'}</h2>${boardHTML(S.board)}`;
+    }else if(S.phase==='kicked'){
+      st.innerHTML=`<p class="big q">You’re playing in another tab</p><p class="mute">This quiz was opened again somewhere else under your name. Reload this page to play here instead.</p>`;
     }else{
       st.innerHTML=`<p class="big q">You're in, ${esc(me.name)}!</p><p class="mute">The first question will appear here when the quiz starts.</p>`;
     }
