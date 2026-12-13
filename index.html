@@ -139,6 +139,9 @@ header svg circle:nth-child(2n){animation-delay:-.8s}
 .stage h2{color:var(--mustard)}
 .bigav{width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:5px solid var(--mustard)}
 #aform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#multi{display:grid;gap:8px}
+#multi:not([hidden])+#ans{display:none}
+#aform:has(#multi:not([hidden])){grid-template-columns:1fr}
 #pmsg{min-height:1.5em;font-weight:800;margin:10px 0 0}
 #pmsg.ok{color:var(--ok)}#pmsg.bad{color:var(--red)}#pmsg.warn{color:var(--orange)}
 ol.board{list-style:none;padding:0;margin:14px 0 0;text-align:left;color:var(--brown)}
@@ -161,7 +164,7 @@ ol.board .tt{font-family:Fraunces,serif;font-weight:900;font-size:26px;line-heig
   <div id="pplay" hidden>
     <div class="card stage" id="pstage"></div>
     <div class="card" id="pansw">
-      <form id="aform"><input id="ans" maxlength="200" autocomplete="off" placeholder="Type your answer" aria-label="Your answer"><button id="abtn">Submit</button></form>
+      <form id="aform"><div id="multi" hidden></div><input id="ans" maxlength="200" autocomplete="off" placeholder="Type your answer" aria-label="Your answer"><button id="abtn">Submit</button></form>
       <p id="pmsg"></p>
     </div>
     <p class="small mute">Playing as <span id="pav"></span> <b id="pname"></b> · <button class="linkbtn" id="pchg" type="button">change name or avatar</button></p>
@@ -238,7 +241,7 @@ What is the angel called in It's a Wonderful Life? = Clarence
 Picture 1 = Rudolph / Rudolf</pre>
       <textarea id="qtext" spellcheck="false" aria-label="Questions"></textarea>
       <div class="row" style="margin-top:12px"><button id="qsave">Save questions</button><button class="alt" id="qload" type="button">Load the built-in Christmas quiz</button><span id="qmsg" class="mute"></span></div>
-      <p class="small mute" style="margin:12px 0 0">Extras you can add to a question: <b>[music]</b> shows a music note, <b>[halves]</b> lets you mark in half points, <b>[algerian]</b> sets it in Algerian (with sponsor), <b>[picture: bigshort]</b>, <b>[picture: toblerone]</b> or <b>[picture: cover1]</b> to <b>cover6</b> shows that picture, <b>[points: 5]</b> makes it worth up to 5, and <b>[horse]</b> sends a horse trotting across the screen.</p>
+      <p class="small mute" style="margin:12px 0 0">Extras you can add to a question: <b>[music]</b> shows a music note, <b>[halves]</b> lets you mark in half points, <b>[algerian]</b> sets it in Algerian (with sponsor), <b>[picture: bigshort]</b>, <b>[picture: toblerone]</b> or <b>[picture: cover1]</b> to <b>cover6</b> shows that picture, <b>[points: 5]</b> makes it worth up to 5, and <b>[horse]</b> sends a horse trotting across the screen, and <b>[boxes: 5]</b> gives players 5 answer boxes.</p>
     </div>
   </div>
 </section>
@@ -265,7 +268,7 @@ const picHTML=k=>PICS[k]?`<img class="qpic" src="${PICS[k]}" alt="Picture for th
 const HORSE='<div class="horse-run" aria-hidden="true"><svg class="horse" viewBox="0 0 200 132"><g class="hb"><g class="leg lA"><rect x="124" y="78" width="11" height="44" rx="5" fill="#6e3d17"/><rect x="122" y="116" width="15" height="9" rx="3" fill="#2b1608"/></g><g class="leg lB"><rect x="50" y="78" width="11" height="44" rx="5" fill="#6e3d17"/><rect x="48" y="116" width="15" height="9" rx="3" fill="#2b1608"/></g><path d="M42 58C18 54 8 82 18 106C24 88 32 76 46 70Z" fill="#3b1d0c"/><ellipse cx="92" cy="68" rx="56" ry="27" fill="#a8622c"/><path d="M78 43q17-6 34 0v27q-17 5-34 0z" fill="#c8331f"/><path d="M78 66q17 5 34 0" stroke="#f2b134" stroke-width="3" fill="none"/><path d="M124 52L150 14L172 24L150 80Z" fill="#a8622c"/><ellipse cx="172" cy="34" rx="24" ry="12" transform="rotate(32 172 34)" fill="#a8622c"/><ellipse cx="185" cy="46" rx="9" ry="8" fill="#f2d3a2"/><circle cx="188" cy="45" r="1.6" fill="#3b1d0c"/><path d="M156 14L160 1L167 14Z" fill="#a8622c"/><circle cx="166" cy="26" r="3.2" fill="#2b1608"/><circle cx="167" cy="25" r="1" fill="#fff"/><path d="M152 12C140 24 132 38 124 52L132 57C138 42 146 30 160 18Z" fill="#3b1d0c"/><g class="leg lC"><rect x="134" y="78" width="11" height="44" rx="5" fill="#a8622c"/><rect x="132" y="116" width="15" height="9" rx="3" fill="#3b1d0c"/></g><g class="leg lD"><rect x="60" y="78" width="11" height="44" rx="5" fill="#a8622c"/><rect x="58" y="116" width="15" height="9" rx="3" fill="#3b1d0c"/></g></g></svg></div>';
 const NOTE='<svg class="mnote" viewBox="0 0 100 100" aria-hidden="true"><path d="M38 24L86 12V26L38 38Z" fill="#f2b134" stroke="#2b1608" stroke-width="3" stroke-linejoin="round"/><rect x="35" y="26" width="6" height="52" fill="#2b1608"/><rect x="83" y="14" width="6" height="52" fill="#2b1608"/><ellipse cx="27" cy="79" rx="15" ry="11" transform="rotate(-22 27 79)" fill="#f2b134" stroke="#2b1608" stroke-width="3"/><ellipse cx="75" cy="67" rx="15" ry="11" transform="rotate(-22 75 67)" fill="#f2b134" stroke="#2b1608" stroke-width="3"/></svg>';
 const SPONSOR='<span class="sponsor">Sponsored by the font Algerian</span>';
-const DEFAULT_Q="# Revisiting 2026\nMATHS: Start with the number of points the FTSE 100 went over for the first time in its entire history. MINUS the number of minutes Emi Martinez played as the most-minutes-played player at the 2026 FIFA World Cup. MINUS the number of votes Count Binface received in the Clacton by-election. Closest gets a point! = -265 / minus 265\n[algerian] GEOPOLITICAL CHAFF: What is the name of the international organisation set up earlier this year for which Donald “Festive Tangerine” Trump intends to remain ‘chairman for life’? = Board of Peace\nBIRDS: A UK study found that white-tailed eagles and short-eared owls may lose suitable habitat due to climate change. Which bird of prey may unexpectedly GAIN from climate change, with its habitat increasing by up to 80% by 2080? = Peregrine falcon / Peregrine / Hen harrier\nAUSTRALIA: How old is Maryam Nasim, the youngest politician EVER elected in Australian history, elected this December? = 19 / nineteen\nCRISPS: What flavour of crisps has human fear-gammon Nigel Farage reportedly stockpiled over 150 packets of, over fears around an EU food and drink agreement? = Smoky bacon / Smokey bacon\nCRIME-BASED VIDEO GAMES: Grand Theft Auto VI was released to incredible fanfare, hailed by Metacritic as the best game in history, and apparently had a visible negative impact on economic productivity in the western world in its week of release. There is a choice of main characters, Lucia and Jason, as well as others called Boobie, Roxy and Cygnus. A blue-footed booby is also a bird. What is the top speed of a blue-footed booby when diving? = 60mph / 60 mph / 60 / 60 miles per hour / sixty / sixty mph / sixty miles per hour\n# Revisiting 2016\nIn July, Japanese manufacturer Funai made the very final what? = VCR / VCRs / Video cassette recorder / Video recorder / VHS player / VHS recorder / VHS machine\nName either of the two home secretaries the UK had in 2016 = Theresa May / May / Amber Rudd / Rudd\nPICTURE: What 2016 film is represented by this here picture? [picture: bigshort] = The Big Short / Big Short\nPICTURE: What is this headline? [picture: toblerone] = Toblerone made lighter / Toblerone\n# Music\nSong 1: name the title and the artist (half a point each) [halves] [music] [picture: cover1] = Right Down the Line / Gerry Rafferty | Rafferty\nSong 2: name the title and the artist (half a point each) [halves] [music] [picture: cover2] = Under You / Foo Fighters\nSong 3: name the title and the artist (half a point each) [halves] [music] [picture: cover3] = Underneath the Tree / Kelly Clarkson | Clarkson\nSong 4: name the title and the artist (half a point each) [halves] [music] [picture: cover4] = Up & Down | Up and Down / Vengaboys | Venga Boys | Vengaboy\nSong 5: name the title and the artist (half a point each) [halves] [music] [picture: cover5] = Downtown | Down Town / Petula Clark | Clark\nSong 6: name the title and the artist (half a point each) [halves] [music] [picture: cover6] = Under My Thumb / The Rolling Stones | Rolling Stones | Stones\n# 2026ish wipeout round\nThe highest-grossing film worldwide in 2026 was a superhero film. Which superhero was it? = Spider-Man / Spiderman / Spider Man / Peter Parker\nA new Gruffalo book was released this September. It has the name of one of the Gruffalo’s relatives in the title. Which? = Granny / Gruffalo's Granny\nWhich is longer: the Bayeux Tapestry, or the pitch at the MetLife Stadium in New York (as it was for the FIFA World Cup final)? = The pitch / Pitch / MetLife pitch / The MetLife pitch / MetLife Stadium pitch / MetLife\nMacquarie Dictionary, Australia’s premium dictionary, had a word of the year that was in fact two: ‘BLANK glasses’, a term for smart or camera glasses used to film people without their consent. Fill in the blank. = Pervert / Pervert glasses\n# Horsin' a round\n2026 was the year of the horse. According to a dataset I found on the internet, which will be considered the source of truth, name up to FIVE horse breeds. A point for each one that's right, and no wipeout: wrong guesses don't cost you anything. [points: 5] [horse]\n";
+const DEFAULT_Q="# Revisiting 2026\nMATHS: Start with the number of points the FTSE 100 went over for the first time in its entire history. MINUS the number of minutes Emi Martinez played as the most-minutes-played player at the 2026 FIFA World Cup. MINUS the number of votes Count Binface received in the Clacton by-election. Closest gets a point! = -265 / minus 265\n[algerian] GEOPOLITICAL CHAFF: What is the name of the international organisation set up earlier this year for which Donald “Festive Tangerine” Trump intends to remain ‘chairman for life’? = Board of Peace\nBIRDS: A UK study found that white-tailed eagles and short-eared owls may lose suitable habitat due to climate change. Which bird of prey may unexpectedly GAIN from climate change, with its habitat increasing by up to 80% by 2080? = Peregrine falcon / Peregrine / Hen harrier\nAUSTRALIA: How old is Maryam Nasim, the youngest politician EVER elected in Australian history, elected this December? = 19 / nineteen\nCRISPS: What flavour of crisps has human fear-gammon Nigel Farage reportedly stockpiled over 150 packets of, over fears around an EU food and drink agreement? = Smoky bacon / Smokey bacon\nCRIME-BASED VIDEO GAMES: Grand Theft Auto VI was released to incredible fanfare, hailed by Metacritic as the best game in history, and apparently had a visible negative impact on economic productivity in the western world in its week of release. There is a choice of main characters, Lucia and Jason, as well as others called Boobie, Roxy and Cygnus. A blue-footed booby is also a bird. What is the top speed of a blue-footed booby when diving? = 60mph / 60 mph / 60 / 60 miles per hour / sixty / sixty mph / sixty miles per hour\n# Revisiting 2016\nIn July, Japanese manufacturer Funai made the very final what? = VCR / VCRs / Video cassette recorder / Video recorder / VHS player / VHS recorder / VHS machine\nName either of the two home secretaries the UK had in 2016 = Theresa May / May / Amber Rudd / Rudd\nPICTURE: What 2016 film is represented by this here picture? [picture: bigshort] = The Big Short / Big Short\nPICTURE: What is this headline? [picture: toblerone] = Toblerone made lighter / Toblerone\n# Music\nSong 1: name the title and the artist (half a point each) [halves] [music] [picture: cover1] = Right Down the Line / Gerry Rafferty | Rafferty\nSong 2: name the title and the artist (half a point each) [halves] [music] [picture: cover2] = Under You / Foo Fighters\nSong 3: name the title and the artist (half a point each) [halves] [music] [picture: cover3] = Underneath the Tree / Kelly Clarkson | Clarkson\nSong 4: name the title and the artist (half a point each) [halves] [music] [picture: cover4] = Up & Down | Up and Down / Vengaboys | Venga Boys | Vengaboy\nSong 5: name the title and the artist (half a point each) [halves] [music] [picture: cover5] = Downtown | Down Town / Petula Clark | Clark\nSong 6: name the title and the artist (half a point each) [halves] [music] [picture: cover6] = Under My Thumb / The Rolling Stones | Rolling Stones | Stones\n# 2026ish wipeout round\nThe highest-grossing film worldwide in 2026 was a superhero film. Which superhero was it? = Spider-Man / Spiderman / Spider Man / Peter Parker\nA new Gruffalo book was released this September. It has the name of one of the Gruffalo’s relatives in the title. Which? = Granny / Gruffalo's Granny\nWhich is longer: the Bayeux Tapestry, or the pitch at the MetLife Stadium in New York (as it was for the FIFA World Cup final)? = The pitch / Pitch / MetLife pitch / The MetLife pitch / MetLife Stadium pitch / MetLife\nMacquarie Dictionary, Australia’s premium dictionary, had a word of the year that was in fact two: ‘BLANK glasses’, a term for smart or camera glasses used to film people without their consent. Fill in the blank. = Pervert / Pervert glasses\n# Horsin' a round\n2026 was the year of the horse. According to a dataset I found on the internet, which will be considered the source of truth, name up to FIVE horse breeds, one in each box. A point for each one that's right, and no wipeout: wrong guesses don't cost you anything. [points: 5] [horse] [boxes: 5]\n";
 const PREFIX='xmasquiz-v1-';
 const params=new URLSearchParams(location.search);
 const IS_HOST=params.has('host');
@@ -313,9 +316,9 @@ function parse(txt){
       .replace(/\[points?:\s*(\d+)\s*\]/i,(_,n)=>{pts=Math.min(10,+n);return ''})
       .replace(/\[horse\]/i,()=>{fx='horse';return ''});
     const fl={};
-    text=text.replace(/\[(halves|music|algerian)\]/gi,(_,k)=>{fl[k.toLowerCase()]=1;return ''}).replace(/\s+/g,' ').trim();
+    text=text.replace(/\[(halves|music|algerian)\]/gi,(_,k)=>{fl[k.toLowerCase()]=1;return ''}).replace(/\[boxes:\s*(\d+)\s*\]/i,(_,n)=>{fl.boxes=Math.min(10,+n);return ''}).replace(/\s+/g,' ').trim();
     const q={text,ans};if(img)q.img=img;if(fx)q.fx=fx;if(pts>1)q.pts=pts;
-    if(fl.halves)q.half=1;if(fl.music)q.music=1;if(fl.algerian)q.font='algerian';
+    if(fl.halves)q.half=1;if(fl.boxes>1)q.boxes=fl.boxes;if(fl.music)q.music=1;if(fl.algerian)q.font='algerian';
     if(text)cur.qs.push(q);
   });
   const out=rounds.filter(r=>r.qs.length);
@@ -447,7 +450,7 @@ function startHost(){
       const qid=String(d.qid||'');
       const open=(H.state.phase==='question'&&qid===H.state.qid)||(qid&&qid===grace.qid&&Date.now()<grace.until);
       if(open){
-        const text=String(d.text||'').trim().slice(0,200);
+        const text=String(d.text||'').trim().slice(0,320);
         H.players[pid].a[qid]=text;save();
         try{c.send({t:'ack',qid,text})}catch(e){}
         render();
@@ -463,7 +466,7 @@ function startHost(){
   }
   function go(ri,qi){
     const R=H.rounds[ri],q=R&&R.qs[qi];if(!q)return;
-    setS(Object.assign({phase:'question',ri,qi,rn:ri+1,rt:H.rounds.length,round:R.title,qn:qi+1,qt:R.qs.length,text:q.text,qid:q.id},q.img?{img:q.img}:{},q.fx?{fx:q.fx}:{},q.music?{music:1}:{},q.font?{font:q.font}:{}));
+    setS(Object.assign({phase:'question',ri,qi,rn:ri+1,rt:H.rounds.length,round:R.title,qn:qi+1,qt:R.qs.length,text:q.text,qid:q.id},q.img?{img:q.img}:{},q.fx?{fx:q.fx}:{},q.music?{music:1}:{},q.boxes?{boxes:q.boxes}:{},q.font?{font:q.font}:{}));
   }
   function base(){const s=H.state;return{ri:s.ri,qi:s.qi,rn:s.rn,rt:s.rt,round:s.round,qn:s.qn,qt:s.qt}}
   const qmax=q=>Math.max(1,+H.qmax[q.id]||+q.pts||1);
@@ -690,19 +693,28 @@ function startPlayer(){
 
   $('#aform').addEventListener('submit',e=>{
     e.preventDefault();
-    const v=$('#ans').value.trim();if(!v)return;
+    const v=getAns();if(!v)return;
     if(S.phase!=='question'){msg('This question has closed.','bad');return}
     pending={qid:S.qid,text:v};pendAt=Date.now();
     if(send({t:'ans',qid:S.qid,text:v}))msg('Sending…');
     else msg('Connection dropped. Your answer will be sent as soon as it reconnects.','warn');
   });
-  $('#ans').addEventListener('input',()=>{
+  $('#aform').addEventListener('input',()=>{
     if(S.phase!=='question'||pending)return;
-    const v=$('#ans').value.trim();
+    const v=getAns();
     if(v&&v!==submitted)msg(submitted?'Changed but not sent: press Submit.':'Not sent yet: press Submit.','warn');
     else msg(v?OK:'',v?'ok':'');
   });
 
+  // Questions with [boxes: N] get N separate answer boxes, sent as one answer joined with '; '.
+  const boxes=()=>[...document.querySelectorAll('#multi input')];
+  function setupBoxes(){
+    const n=S.phase==='question'&&S.boxes>1?S.boxes:0;
+    if(n!==boxes().length)$('#multi').innerHTML=Array.from({length:n},(_,i)=>`<input maxlength="60" autocomplete="off" placeholder="Guess ${i+1}" aria-label="Guess ${i+1}">`).join('');
+    $('#multi').hidden=!n;
+  }
+  const getAns=()=>$('#multi').hidden?$('#ans').value.trim():boxes().map(b=>b.value.trim()).filter(Boolean).join('; ');
+  function setAns(t){if($('#multi').hidden){$('#ans').value=t;return}const v=t?t.split('; '):[];boxes().forEach((b,i)=>b.value=v[i]||'')}
   function msg(t,c){const m=$('#pmsg');m.textContent=t;m.className=c||''}
 
   function startPeer(){
@@ -764,7 +776,7 @@ function startPlayer(){
       S=d.s||{phase:'lobby'};
       if(d.you)$('#pname').textContent=d.you;
       $('#ans').placeholder=S.music?'Song title – artist':'Type your answer';
-      if(S.qid!==lastQid){lastQid=S.qid;submitted=d.mine||'';$('#ans').value=submitted;msg(submitted?OK:'','ok')}
+      if(S.qid!==lastQid){setupBoxes();lastQid=S.qid;submitted=d.mine||'';setAns(submitted);msg(submitted?OK:'','ok')}
       if(pending){
         if(pending.qid===S.qid&&d.mine===pending.text){pending=null;submitted=d.mine;msg(OK,'ok')}
         else{pendAt=Date.now();send({t:'ans',qid:pending.qid,text:pending.text})}
@@ -791,7 +803,7 @@ function startPlayer(){
   function render(){
     const st={set innerHTML(h){setStage(h,S.fx==='horse'&&S.phase==='question'&&!S.flash)}};const open=S.phase==='question';
     $('#pansw').hidden=!open;
-    $('#ans').disabled=!open;$('#abtn').disabled=!open;
+    $('#ans').disabled=!open;$('#abtn').disabled=!open;boxes().forEach(b=>b.disabled=!open);
     if(S.flash){
       st.innerHTML=`<span class="tag">Scoreboard</span><h2>Scores so far</h2>${boardHTML(S.flash)}${open?`<p class="small" style="margin:14px 0 0">Still open: <b>${esc(S.text)}</b></p>`:''}`;
     }else if(S.phase==='question'){
