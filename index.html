@@ -394,8 +394,8 @@ function startHost(){
   save();
   const conns=new Map(); // conn -> pid (only after hello)
   const seen=new Map();  // conn -> time of last message
-  const joinURL=location.origin+location.pathname+'?join='+H.code;
-  let tab='run',markRound=null,resetArm=false,peer=null,everOpen=false,lastScr='';
+  let joinURL=location.origin+location.pathname+'?join='+H.code;
+  let tab='run',markRound=null,resetArm=false,peer=null,everOpen=false,lastScr='',netWhy='',codeArm=false;
   let grace={qid:null,until:0}; // answers still accepted for a few seconds after moving on
   let exportText='',expMsg='';
 
@@ -432,9 +432,9 @@ function startHost(){
   function dropConn(c){const had=conns.delete(c);seen.delete(c);if(had)render()}
   function startPeer(){
     if(peer&&!peer.destroyed){try{peer.destroy()}catch(e){}}
-    setNet('Connecting…');everOpen=false;
+    setNet(netWhy||'Connecting…');everOpen=false;
     const p=new Peer(PREFIX+H.code,{debug:1});peer=p;
-    p.on('open',()=>{if(p!==peer)return;everOpen=true;setNet('Live · code '+H.code,true)});
+    p.on('open',()=>{if(p!==peer)return;everOpen=true;netWhy='';setNet('Live · code '+H.code,true)});
     p.on('connection',c=>{
       seen.set(c,Date.now());
       c.on('data',d=>{seen.set(c,Date.now());onMsg(c,d)});
@@ -443,22 +443,33 @@ function startHost(){
     });
     // Losing the signalling server does not drop players who are already connected,
     // so never destroy the peer here: the watchdog below reconnects with the same code.
-    p.on('disconnected',()=>{if(p===peer)setNet('Reconnecting…')});
+    p.on('disconnected',()=>{if(p===peer)setNet(netWhy||'Reconnecting…')});
     p.on('error',e=>{
       if(p!==peer)return;
-      if(e.type==='unavailable-id'&&!everOpen)setNet('Quiz code busy. Is the host screen open in another tab? Retrying…');
-      else if(e.type==='browser-incompatible')setNet('This browser can’t host. Try Chrome.');
-      else if(e.type!=='peer-unavailable')setNet('Connection trouble, retrying…');
+      if(e.type==='peer-unavailable')return;
+      if(e.type==='unavailable-id'&&!everOpen)netWhy='Code '+H.code+' is busy (host page open in another tab or browser?). Retrying…';
+      else if(e.type==='browser-incompatible')netWhy='This browser can’t host. Try Chrome or Safari.';
+      else if(/network|server|socket/.test(e.type))netWhy='Can’t reach the quiz server. Check the internet. Retrying…';
+      else netWhy='Connection trouble ('+e.type+'). Retrying…';
+      setNet(netWhy);
     });
   }
   // Watchdog: keeps the host registered, and drops players who have gone silent.
-  setInterval(()=>{
+  function watchdog(){
     if(typeof Peer==='undefined'||!peer)return;
     if(peer.destroyed){startPeer();return}
     if(peer.disconnected){try{peer.reconnect()}catch(e){}}
     const now=Date.now();
     conns.forEach((pid,c)=>{if(now-(seen.get(c)||0)>25000){try{c.close()}catch(e){}dropConn(c)}});
-  },4000);
+  }
+  setInterval(watchdog,4000);
+  // Phones pause pages that are off screen, and nobody can join while the host page is paused.
+  // Keep the screen awake while the host page is showing, and reconnect straight away on return.
+  let wake=null;
+  async function keepAwake(){try{if(!document.hidden&&navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){watchdog();keepAwake()}});
+  window.addEventListener('pageshow',()=>{watchdog();keepAwake()});
+  document.addEventListener('click',keepAwake);
 
   function sendState(c){
     if(!c.open)return;
@@ -578,6 +589,12 @@ function startHost(){
       copyText(exportText).then(ok=>{expMsg=ok?'Copied. Paste it somewhere safe (email, notes).':'Couldn’t copy automatically. Select the text below and copy it.';render();
         if(!ok){const t=$('#exptext');if(t){t.focus();t.select()}}});
     }
+    else if(a==='newcode'){
+      if(!codeArm){codeArm=true;render();setTimeout(()=>{codeArm=false;render()},5000);return}
+      codeArm=false;conns.forEach((pid,c)=>{try{c.close()}catch(e){}});conns.clear();seen.clear();
+      H.code=rid(4);save();joinURL=location.origin+location.pathname+'?join='+H.code;lastScr='';netWhy='';
+      startPeer();render();
+    }
     else if(a==='reset'){
       if(!resetArm){resetArm=true;render();setTimeout(()=>{resetArm=false;render()},5000);return}
       resetArm=false;H.players={};H.marks={};H.wipe={};exportText='';conns.forEach((pid,c)=>{try{c.close()}catch(e){}});conns.clear();seen.clear();setS({phase:'lobby'});
@@ -598,7 +615,8 @@ function startHost(){
     const s=H.state,R=H.rounds;
     let h=`<div class="card"><h3 style="font-size:24px;margin-bottom:8px">Invite link</h3>
       <div class="join"><code>${esc(joinURL)}</code><button data-act="copy">Copy</button></div>
-      <p class="small mute" style="margin:8px 0 0">${esc(flashMsg)||'Paste this into the Zoom chat. Keep this tab open and your computer awake for the whole quiz.'}</p></div>`;
+      <p class="small mute" style="margin:8px 0 0">${esc(flashMsg)||'Paste this into the Zoom chat. Keep this tab open and your computer awake for the whole quiz.'}</p>
+      ${H.state.phase==='lobby'?`<p class="small mute" style="margin:10px 0 0">Code stuck, or people can’t join? <button class="alt" data-act="newcode" style="min-height:36px;padding:0 14px">${codeArm?'Tap again: old links stop working':'Get a new code'}</button></p>`:''}</div>`;
     if(!R.length){return h+`<div class="card"><p>Add your questions in the <b>Questions</b> tab to get started.</p></div>`}
     const ans=()=>Object.values(H.players).filter(p=>p.a[s.qid]).length;
     const boardBtn=s.flash?'<button class="gold" data-act="hideboard">Hide scoreboard</button>':'<button class="alt" data-act="showboard">Flash scoreboard</button>';
@@ -720,7 +738,7 @@ function startPlayer(){
   const last=store.get('xq_me')||{};
   const prev=last.room===ROOM&&last.pid&&last.pid!==me.pid?last.pid:'';
   const saveMe=()=>{sess.set(SK,me);store.set('xq_me',{name:me.name,av:me.av,room:ROOM,pid:me.pid})};
-  let peer=null,conn=null,S={phase:'lobby'},lastQid,submitted='',pending=null,pendAt=0,retryT=null,started=false,stopped=false,lastRx=0,connAt=0;
+  let tries=0,peer=null,conn=null,S={phase:'lobby'},lastQid,submitted='',pending=null,pendAt=0,retryT=null,started=false,stopped=false,lastRx=0,connAt=0;
   const OK='Answer in ✓ You can change it until the next question.';
 
   $('#avgrid').innerHTML=AV.map(a=>`<label title="${esc(a.n)}"><input type="radio" name="av" value="${a.id}" aria-label="${esc(a.n)}"><span>${avImg(a.id,'')}</span></label>`).join('');
@@ -773,14 +791,15 @@ function startPlayer(){
     if(stopped)return;
     if(typeof Peer==='undefined'){setNet('Could not load. Check your internet and reload.');return}
     if(peer&&!peer.destroyed){try{peer.destroy()}catch(e){}}
-    setNet('Connecting…');
+    setNet('Connecting to the quiz server…');
     const p=new Peer({debug:1});peer=p;
     p.on('open',()=>{if(p===peer&&!(conn&&conn.open))connect()});
     p.on('disconnected',()=>{setTimeout(()=>{if(p===peer&&p.disconnected&&!p.destroyed){try{p.reconnect()}catch(e){}}},2000)});
     p.on('error',e=>{
       if(p!==peer)return;
-      if(e.type==='peer-unavailable')setNet('Can’t find the quiz. Is the host’s page open?');
-      else setNet('Connection trouble, retrying…');
+      if(e.type==='peer-unavailable'){tries=0;setNet('Can’t find quiz '+ROOM+'. Check the code matches the host’s screen, and that the host’s page is open.')}
+      else if(/network|server|socket/.test(e.type))setNet('Can’t reach the quiz server. Check your internet. Retrying…');
+      else setNet('Connection trouble ('+e.type+'). Retrying…');
       if(!(conn&&conn.open))retry();
     });
   }
@@ -790,7 +809,8 @@ function startPlayer(){
     if(conn){const o=conn;conn=null;try{o.close()}catch(e){}}
     if(!peer||peer.destroyed||!peer.open){retry();return}
     const c=peer.connect(PREFIX+ROOM,{reliable:true});conn=c;connAt=Date.now();
-    c.on('open',()=>{if(c!==conn)return;connAt=0;lastRx=Date.now();setNet('Connected',true);hello()});
+    if(!/Can’t find/.test($('#net').textContent))setNet(++tries>1?'Found quiz '+ROOM+' but can’t reach the host’s device. Keep the host page open and on screen. Still trying…':'Joining quiz '+ROOM+'…');
+    c.on('open',()=>{if(c!==conn)return;connAt=0;tries=0;lastRx=Date.now();setNet('Connected',true);hello()});
     c.on('data',d=>{if(c===conn)onData(d)});
     c.on('close',()=>{if(c===conn){conn=null;setNet('Reconnecting…');retry()}});
     c.on('error',()=>{if(c===conn){conn=null;retry()}});
